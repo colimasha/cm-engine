@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  cm-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cm-engine:latest
+    container_name: cm-engine
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+    environment:
+      - CM_ENGINE_RATE_LIMIT=10
+      - CM_ENGINE_TIMEOUT=10
+    # Example command - override when running
+    command: ["-u", "https://example.com", "-o", "json"]
+    networks:
+      - cm-network
+    restart: unless-stopped
+
+  # Optional: Add vulnerable test application
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: dvwa-test
+    ports:
+      - "8080:80"
+    networks:
+      - cm-network
+    restart: unless-stopped
+
+networks:
+  cm-network:
+    driver: bridge
