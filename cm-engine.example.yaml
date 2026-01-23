@@ -1,0 +1,66 @@
+# CM-Engine Configuration
+# Copy to ~/.cm-engine/config.yaml or cm-engine.yaml in project root
+
+tools:
+  # OSINT Tools
+  sherlock:
+    enabled: true
+    timeout: 300
+    
+  maigret:
+    enabled: true
+    timeout: 300
+    
+  subfinder:
+    enabled: true
+    timeout: 120
+    
+  amass:
+    enabled: false  # Requires installation
+    timeout: 600
+    
+  httpx:
+    enabled: true
+    timeout: 120
+    
+  dnsx:
+    enabled: true
+    timeout: 120
+  
+  # Scanning Tools
+  ffuf:
+    enabled: true
+    timeout: 300
+    extra_args:
+      rate: 100
+      
+  jwt_tool:
+    enabled: true
+    timeout: 120
+    
+  nuclei:
+    enabled: false  # Requires installation
+    timeout: 600
+    
+  # Secrets scanning
+  trufflehog:
+    enabled: false
+    timeout: 300
+
+# Output configuration
+output:
+  format: json  # json, csv, html
+  dir: ./reports
+  verbose: false
+  
+# API keys for integrations
+api_keys:
+  # shodan: ""
+  # hunter: ""
+  # builtwith: ""
+  
+# Wordlist paths
+wordlists:
+  default_endpoints: /usr/share/wordlists/dirbuster/directory-list-2.3-small.txt
+  api_endpoints: /usr/share/wordlists/fuzz/common.txt
+  jwt_secrets: /usr/share/wordlists/jwt/secrets.txt

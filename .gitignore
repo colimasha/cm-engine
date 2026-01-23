@@ -120,9 +120,68 @@ dmypy.json
 
 # CM-Engine specific
 reports/
+results/
+output/
 *.db
 *.sqlite
+*.sqlite3
 config/local_config.yaml
 scan_results/
 *.html
 logs/
+*.log
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Frontend (if using) - node modules only
+# Note: frontend/app.py, frontend/README.md, frontend/.streamlit/config.toml are tracked
+node_modules/
+npm-debug.log
+yarn-error.log
+.next/
+dist/
+build/
+*.tsbuildinfo
+# Streamlit cache (but NOT config.toml which is public)
+frontend/.streamlit/.streamlit/cache/
+frontend/.streamlit/__pycache__/
+
+# Secret management
+.env.local
+.env.*.local
+secrets/
+
+# API keys & credentials
+api_keys.yaml
+credentials.yaml
+tokens.json
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+coverage_html/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Misc
+.DS_Store
+.AppleDouble
+*.tar.gz
+*.zip
